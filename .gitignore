@@ -1,0 +1,6 @@
+datasets/*
+!datasets/sample/
+__pycache__/
+*.pyc
+.venv/
+.env
