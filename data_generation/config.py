@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LANDING = ROOT / "datasets" / "landing"
 
 COUNTS = {"categories": 40, "locations": 200, "sellers": 200,
-          "products": 2000, "customers": 10000, "marketing_campaigns": 60}
+          "products": 2000, "customers": 10000, "marketing_campaigns": 60,
+          "orders": 50000, "returns": 5000, "website_events": 200000}
 
 
 def rng_for(stream: int) -> np.random.Generator:
