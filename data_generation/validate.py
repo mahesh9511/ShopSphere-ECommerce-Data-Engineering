@@ -88,3 +88,35 @@ def check_transactions(t):
 
 def run_all(tables):
     return check_master(tables) + check_foreign_keys(tables) + check_transactions(tables)
+
+
+def check_outputs(clean, dirty, manifest, daily, world):
+    """Check that injected defects and change batches are exactly what we intended."""
+    out = []
+    for name, df in dirty.items():
+        key = df.columns[0]
+        log = manifest[manifest.table == name]
+        bad = set(log[log.expected_action == "quarantine"].key)
+        repeats = log.expected_action.isin(["deduplicate", "keep latest"]).sum()
+        out.append((f"{name}: file rows = clean + bad + duplicates",
+                    len(df) == len(clean[name]) + len(bad) + repeats))
+        out.append((f"{name}: removing bad and duplicate keys gives clean keys",
+                    set(df[key]) - bad == set(clean[name][key])))
+
+    w = world.t
+    for child, column, parent in [("orders", "customer_id", "customers"), ("order_items", "order_id", "orders"),
+                                  ("order_items", "product_id", "products"), ("payments", "order_id", "orders"),
+                                  ("shipments", "order_id", "orders"), ("returns", "order_item_id", "order_items")]:
+        out.append((f"after batches: {child}.{column} exists in {parent}",
+                    bool(w[child][column].isin(w[parent][column]).all())))
+    out.append(("after batches: stock never negative",
+                bool((w["inventory"].groupby("product_id").quantity.sum() >= 0).all())))
+    feed = daily["2026-12-02"]["customers_cdc"]
+    out.append(("CDC: sequence_no unique", feed.sequence_no.is_unique))
+    out.append(("CDC: has I, U and D", set(feed.op) == {"I", "U", "D"}))
+    out.append(("day 3 orders have the new column", "coupon_code" in daily["2026-12-03"]["orders"].columns))
+    for day, files in daily.items():
+        for name, df in files.items():
+            if not name.endswith("_cdc"):
+                out.append((f"{day} {name}: key unique in batch", df.iloc[:, 0].is_unique))
+    return out

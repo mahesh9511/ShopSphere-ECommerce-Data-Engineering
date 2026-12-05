@@ -1,0 +1,21 @@
+customer_id,first_name,last_name,email,phone,date_of_birth,location_id,signup_channel,loyalty_tier,created_at,updated_at,op,sequence_no
+CUS001880,Jacob,Chaney,jacob.chaney1880@example.com,000-5953189,1981-06-08,LOC0145,Mobile App,Gold,2024-11-14 19:48:10,2026-12-02 01:03:19,U,20
+CUS004732,Victoria,Thornton,victoria.thornton4732@example.com,000-2233208,1997-01-31,LOC0194,Mobile App,Gold,2025-08-02 04:58:52,2026-12-02 01:54:09,U,43
+CUS010069,Anna,Taylor,anna.taylor.cus010069@example.com,000-4150293,1995-01-15,LOC0193,Web,Standard,2026-12-02 00:09:47,2026-12-02 00:09:47,I,239
+CUS008407,Scott,Thomas,scott.thomas8407@example.com,000-7398010,2005-06-12,LOC0055,Mobile App,Standard,2026-07-08 07:04:20,2026-12-02 01:57:01,U,79
+CUS010061,Kelli,Martin,kelli.martin.cus010061@example.com,000-7691537,1995-01-15,LOC0180,Mobile App,Standard,2026-12-02 02:28:26,2026-12-02 02:28:26,I,231
+CUS001296,Valerie,Salas,valerie.salas1296@example.com,000-6424921,2002-03-21,LOC0171,Mobile App,Standard,2024-09-22 10:53:25,2026-12-02 01:03:50,U,16
+CUS002143,Mary,Gutierrez,mary.gutierrez2143@example.com,000-2793485,1965-04-14,LOC0081,Mobile App,Standard,2024-12-10 03:14:26,2026-12-02 01:50:04,U,25
+CUS007555,Michael,Davis,michael.davis7555@example.com,000-3113249,1956-05-22,LOC0121,Web,Standard,2026-04-17 20:17:28,2026-12-02 01:35:15,U,69
+CUS000872,Paul,Jenkins,paul.jenkins872@example.com,000-4627541,1984-08-21,LOC0054,Mobile App,Gold,2024-08-13 21:58:26,2026-12-02 03:40:45,U,114
+CUS010034,Andrew,Wilson,andrew.wilson.cus010034@example.com,000-7998204,1995-01-15,LOC0061,Mobile App,Standard,2026-12-02 05:05:27,2026-12-02 05:05:27,I,204
+CUS009612,Kevin,Sharp,kevin.sharp9612@example.com,000-4564744,1974-12-16,LOC0022,Mobile App,Silver,2026-10-27 07:27:44,2026-12-02 01:18:03,U,94
+CUS003038,Stuart,Smith,stuart.smith3038@example.com,000-3201857,1987-09-21,LOC0152,Web,Gold,2025-03-01 09:18:04,2026-12-02 04:17:39,D,302
+CUS007567,Ashley,Sanders,ashley.sanders7567@example.com,000-5820992,1972-12-17,LOC0179,Referral,Gold,2026-04-18 22:53:25,2026-12-02 01:41:27,U,70
+CUS010058,Melanie,Brown,melanie.brown.cus010058@example.com,000-3675279,1995-01-15,LOC0131,Mobile App,Standard,2026-12-02 03:49:22,2026-12-02 03:49:22,I,228
+CUS004912,Ashley,Harrison,ashley.harrison4912@example.com,000-5979999,1958-07-02,LOC0076,Marketplace,Standard,2025-08-18 03:59:33,2026-12-02 01:01:42,U,46
+CUS001701,Robert,Stevens,robert.stevens1701@example.com,000-6655601,1961-06-27,LOC0085,Web,Standard,2024-10-29 18:27:12,2026-12-02 01:40:41,U,17
+CUS005510,Seth,Gutierrez,seth.gutierrez5510@example.com,000-9216420,1989-07-03,LOC0016,Web,Standard,2025-10-14 07:39:06,2026-12-02 01:35:31,U,52
+CUS010041,Matthew,Moore,matthew.moore.cus010041@example.com,000-1583408,1995-01-15,LOC0007,Web,Standard,2026-12-02 04:41:20,2026-12-02 04:41:20,I,211
+CUS003160,Adrian,Gray,adrian.gray3160@example.com,000-2636413,1994-06-28,LOC0170,Mobile App,Standard,2025-03-11 07:24:51,2026-12-02 01:57:56,U,97
+CUS005975,Elizabeth,Miller,elizabeth.miller5975@example.com,000-3797735,1969-10-03,LOC0167,Mobile App,Standard,2025-11-27 05:45:31,2026-12-02 01:33:33,U,57

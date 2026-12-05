@@ -11,6 +11,8 @@ HISTORY_END = "2026-11-30 23:59:59"  # nothing in this batch is newer
 
 ROOT = Path(__file__).resolve().parents[1]
 LANDING = ROOT / "datasets" / "landing"
+REPLAY = ROOT / "datasets" / "replay"      # corrected copy of the bad file
+MANIFEST = ROOT / "datasets" / "manifest"  # answer key: never upload to Bronze
 
 COUNTS = {"categories": 40, "locations": 200, "sellers": 200,
           "products": 2000, "customers": 10000, "marketing_campaigns": 60,
@@ -49,10 +51,11 @@ def ids(prefix: str, n: int, width: int) -> list:
     return [f"{prefix}{i:0{width}d}" for i in range(1, n + 1)]
 
 
-def save(df: pd.DataFrame, entity: str) -> Path:
-    folder = LANDING / entity / f"batch_date={BATCH_DATE}"
+def save(df: pd.DataFrame, entity: str, batch_date: str = BATCH_DATE,
+         filename: str = None, base: Path = LANDING, sep: str = ",") -> Path:
+    folder = base / entity / f"batch_date={batch_date}"
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{entity}.csv"
-    df.to_csv(path, index=False, encoding="utf-8", lineterminator="\n",
+    path = folder / (filename or f"{entity}.csv")
+    df.to_csv(path, index=False, sep=sep, encoding="utf-8", lineterminator="\n",
               float_format="%.2f", date_format="%Y-%m-%d %H:%M:%S")
     return path

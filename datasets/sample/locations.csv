@@ -1,0 +1,21 @@
+location_id,city,state,country,region,updated_at
+LOC0001,Mumbai,Maharashtra,India,Asia,2024-01-01 00:00:00
+LOC0002,Delhi,Delhi,India,Asia,2024-01-01 00:00:00
+LOC0003,Bengaluru,Karnataka,India,Asia,2024-01-01 00:00:00
+LOC0004,Hyderabad,Telangana,India,Asia,2024-01-01 00:00:00
+LOC0005,Chennai,Tamil Nadu,India,Asia,2024-01-01 00:00:00
+LOC0006,Pune,Maharashtra,India,Asia,2024-01-01 00:00:00
+LOC0007,Kolkata,West Bengal,India,Asia,2024-01-01 00:00:00
+LOC0008,Ahmedabad,Gujarat,India,Asia,2024-01-01 00:00:00
+LOC0009,Jaipur,Rajasthan,India,Asia,2024-01-01 00:00:00
+LOC0010,Lucknow,Uttar Pradesh,India,Asia,2024-01-01 00:00:00
+LOC0011,Nagpur,Maharashtra,India,Asia,2024-01-01 00:00:00
+LOC0012,Indore,Madhya Pradesh,India,Asia,2024-01-01 00:00:00
+LOC0013,Bhopal,Madhya Pradesh,India,Asia,2024-01-01 00:00:00
+LOC0014,Surat,Gujarat,India,Asia,2024-01-01 00:00:00
+LOC0015,Kochi,Kerala,India,Asia,2024-01-01 00:00:00
+LOC0016,Visakhapatnam,Andhra Pradesh,India,Asia,2024-01-01 00:00:00
+LOC0017,Patna,Bihar,India,Asia,2024-01-01 00:00:00
+LOC0018,Chandigarh,Chandigarh,India,Asia,2024-01-01 00:00:00
+LOC0019,Coimbatore,Tamil Nadu,India,Asia,2024-01-01 00:00:00
+LOC0020,Nashik,Maharashtra,India,Asia,2024-01-01 00:00:00
