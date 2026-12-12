@@ -77,5 +77,5 @@ erDiagram
 - **Net revenue** = quantity x unit price - discount - refunds, only for lines on non-cancelled orders that have a successful payment. Tax and shipping stay in `fact_orders`.
 - **Full rebuild, not incremental.** The Gold volume is small and facts need point-in-time lookups against dimensions. A full rebuild is simple and repeatable. At millions of rows per day this would change to incremental loads by partition.
 
-## Checks run on every build (34)
-Every Silver row appears in the matching fact; no duplicate dimension keys; no fact key without a dimension row; no unknown customer or product on sales lines; net revenue is the same in `fact_sales` and `fact_orders`.
+## Checks run on every build (35)
+Every Silver row appears in the matching fact; no duplicate dimension keys; no fact key without a dimension row; no unknown customer or product on sales lines; net revenue is the same in `fact_sales` and `fact_orders`; no true/false flag column holds a NULL (this check was added after a NULL `is_deleted` and `is_late` were found while building the Warehouse views).
