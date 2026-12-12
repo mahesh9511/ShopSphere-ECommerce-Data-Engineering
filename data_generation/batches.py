@@ -10,6 +10,7 @@ import pandas as pd
 from config import faker_for, rng_for
 
 DAYS = ["2026-12-01", "2026-12-02", "2026-12-03"]
+EXTRA_DAYS = ["2026-12-04", "2026-12-05", "2026-12-06"]  # ordinary days for the pipeline to pick up
 ID_WIDTH = {"orders": ("ORD", 6), "order_items": ("ITM", 7), "payments": ("PAY", 6),
             "shipments": ("SHP", 6), "returns": ("RET", 5), "inventory": ("MOV", 6),
             "website_events": ("EVT", 7), "customers": ("CUS", 6), "products": ("PRD", 5)}
@@ -176,9 +177,10 @@ class World:
         sold = items[items.order_id.isin(new_shipments.order_id)].groupby("product_id").quantity.sum()
         rows = []
         for product, quantity in sold.items():
-            i = info.loc[product]
+            # products launched after the history load have no stock rows yet: use the first centre
+            i = info.loc[product] if product in info.index else info.iloc[0]
             base = [product, i.fulfilment_center_id, i.fulfilment_center_name]
-            if stock[product] < quantity:
+            if stock.get(product, 0) < quantity:
                 rows.append(base + ["Restock", int(quantity + 10), pd.Timestamp(day + " 06:00:00"), i.reorder_level])
             rows.append(base + ["Sale", -int(quantity), pd.Timestamp(day + " 22:00:00"), i.reorder_level])
         df = pd.DataFrame(rows, columns=self.columns["inventory"][1:])
@@ -290,6 +292,21 @@ def day_three(w):
     return files
 
 
+def ordinary_day(w, day):
+    """A normal trading day: a few moved and new customers, a few price changes, new orders."""
+    moved = w.moved_customers(day, 20)
+    new = w.new_customers(day, 10)
+    prices = w.repriced_products(day, 10)
+    w.upsert("customers", pd.concat([moved, new]))
+    w.upsert("products", prices)
+    files = {"customers": pd.concat([moved, new], ignore_index=True), "products": prices}
+    files.update(trading_day(w, day, 150))
+    orders = files["orders"].copy()
+    orders["coupon_code"] = w.rng.choice([None, "WELCOME10", "FESTIVE15"], len(orders), p=[.7, .2, .1])
+    files["orders"] = orders
+    return files
+
+
 def build(clean):
     w = World(clean)
     expected = []
@@ -302,6 +319,9 @@ def build(clean):
     batches = {}
     for day, step in zip(DAYS, [day_one, day_two, day_three]):
         batches[day] = step(w)
+        snapshot(day)
+    for day in EXTRA_DAYS:  # built after the days above, so their files do not change
+        batches[day] = ordinary_day(w, day)
         snapshot(day)
     expected = pd.DataFrame(expected, columns=["batch_date", "table", "expected_current_rows"])
     return batches, expected, w
