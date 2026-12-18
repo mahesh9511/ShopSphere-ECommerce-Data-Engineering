@@ -1,0 +1,13 @@
+flowchart LR
+    G[Python data generator<br/>13 datasets + daily batches] --> L[Lakehouse Files<br/>landing/batch_date=...]
+    subgraph LH[Lakehouse lh_shopsphere]
+      direction LR
+      B[Bronze<br/>raw, append only] --> S[Silver<br/>clean, MERGE, CDC, SCD2]
+      B -. rejected rows .-> Q[quarantine]
+      S --> GD[Gold<br/>star schema, 13 tables]
+      A[(audit<br/>pipeline_log, DQ results)]
+    end
+    L --> B
+    GD --> W[Fabric Warehouse<br/>wh_shopsphere<br/>star schema, 27 queries, views]
+    W --> P[Power BI<br/>Import mode, 38 measures, 5 pages]
+    O[Data Pipeline<br/>pl_shopsphere_daily] -. orchestrates, retries, logs .-> LH
